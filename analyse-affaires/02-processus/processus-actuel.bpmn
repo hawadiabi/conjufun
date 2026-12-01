@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_Processus_actuel" targetNamespace="https://github.com/hawadiabi/conjufun" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collab_Processus_actuel">
+    <bpmn:participant id="Pool_Processus_actuel" name="Processus actuel : devoir de conjugaison (sans ConjuFun)" processRef="Processus_actuel" />
+    <bpmn:textAnnotation id="n_verif">
+      <bpmn:text>Gaspillage : double vérification (famille puis enseignant)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="n_erreurs">
+      <bpmn:text>Attente : rétroaction plusieurs jours après l'exercice (P1, P2, P3)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="n_aide">
+      <bpmn:text>Dépendance : l'élève ne peut pas avancer seul (P1)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="n_tend">
+      <bpmn:text>Traitement manuel : tendances repérées copie par copie (P2)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="as_n_tend" sourceRef="a_tend" targetRef="n_tend" />
+    <bpmn:association id="as_n_erreurs" sourceRef="a_erreurs" targetRef="n_erreurs" />
+    <bpmn:association id="as_n_verif" sourceRef="a_verif" targetRef="n_verif" />
+    <bpmn:association id="as_n_aide" sourceRef="a_aide" targetRef="n_aide" />
+  </bpmn:collaboration>
+  <bpmn:process id="Processus_actuel" isExecutable="false">
+    <bpmn:laneSet id="LS_Processus_actuel">
+      <bpmn:lane id="Lane_Processus_actuel_0" name="Enseignant">
+        <bpmn:flowNodeRef>a_expl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_donner</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_corr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_coll</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_tend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_trans</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_start</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Processus_actuel_1" name="Élève">
+        <bpmn:flowNodeRef>a_faire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_gw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_remettre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_erreurs</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Processus_actuel_2" name="Famille">
+        <bpmn:flowNodeRef>a_aide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a_verif</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sequenceFlow id="f_a_trans_a_end" sourceRef="a_trans" targetRef="a_end" />
+    <bpmn:sequenceFlow id="f_a_tend_a_trans" sourceRef="a_tend" targetRef="a_trans" />
+    <bpmn:sequenceFlow id="f_a_erreurs_a_tend" sourceRef="a_erreurs" targetRef="a_tend" />
+    <bpmn:sequenceFlow id="f_a_coll_a_erreurs" sourceRef="a_coll" targetRef="a_erreurs" />
+    <bpmn:sequenceFlow id="f_a_corr_a_coll" sourceRef="a_corr" targetRef="a_coll" />
+    <bpmn:sequenceFlow id="f_a_remettre_a_corr" sourceRef="a_remettre" targetRef="a_corr" />
+    <bpmn:sequenceFlow id="f_a_verif_a_remettre" sourceRef="a_verif" targetRef="a_remettre" />
+    <bpmn:sequenceFlow id="f_a_gw_a_verif" name="Non" sourceRef="a_gw" targetRef="a_verif" />
+    <bpmn:sequenceFlow id="f_a_gw_a_aide" name="Oui" sourceRef="a_gw" targetRef="a_aide" />
+    <bpmn:sequenceFlow id="f_a_faire_a_gw" sourceRef="a_faire" targetRef="a_gw" />
+    <bpmn:sequenceFlow id="f_a_aide_a_faire" sourceRef="a_aide" targetRef="a_faire" />
+    <bpmn:sequenceFlow id="f_a_donner_a_faire" sourceRef="a_donner" targetRef="a_faire" />
+    <bpmn:sequenceFlow id="f_a_expl_a_donner" sourceRef="a_expl" targetRef="a_donner" />
+    <bpmn:sequenceFlow id="f_a_start_a_expl" sourceRef="a_start" targetRef="a_expl" />
+    <bpmn:endEvent id="a_end" name="Résultats transmis">
+      <bpmn:incoming>f_a_trans_a_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="a_trans" name="Transmettre les résultats (bulletin, rencontres)">
+      <bpmn:incoming>f_a_tend_a_trans</bpmn:incoming>
+      <bpmn:outgoing>f_a_trans_a_end</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_tend" name="Repérer à la main les erreurs récurrentes">
+      <bpmn:incoming>f_a_erreurs_a_tend</bpmn:incoming>
+      <bpmn:outgoing>f_a_tend_a_trans</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_erreurs" name="Prendre connaissance de ses erreurs">
+      <bpmn:incoming>f_a_coll_a_erreurs</bpmn:incoming>
+      <bpmn:outgoing>f_a_erreurs_a_tend</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_coll" name="Corriger collectivement en classe">
+      <bpmn:incoming>f_a_corr_a_coll</bpmn:incoming>
+      <bpmn:outgoing>f_a_coll_a_erreurs</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_corr" name="Corriger les copies (30 à 45 min par groupe)">
+      <bpmn:incoming>f_a_remettre_a_corr</bpmn:incoming>
+      <bpmn:outgoing>f_a_corr_a_coll</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_remettre" name="Remettre le devoir">
+      <bpmn:incoming>f_a_verif_a_remettre</bpmn:incoming>
+      <bpmn:outgoing>f_a_remettre_a_corr</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_verif" name="Vérifier le devoir (15 à 30 min)">
+      <bpmn:incoming>f_a_gw_a_verif</bpmn:incoming>
+      <bpmn:outgoing>f_a_verif_a_remettre</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_aide" name="Chercher et expliquer la règle">
+      <bpmn:incoming>f_a_gw_a_aide</bpmn:incoming>
+      <bpmn:outgoing>f_a_aide_a_faire</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="a_gw" name="Bloqué ?">
+      <bpmn:incoming>f_a_faire_a_gw</bpmn:incoming>
+      <bpmn:outgoing>f_a_gw_a_aide</bpmn:outgoing>
+      <bpmn:outgoing>f_a_gw_a_verif</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="a_faire" name="Faire les exercices dans le cahier">
+      <bpmn:incoming>f_a_donner_a_faire</bpmn:incoming>
+      <bpmn:incoming>f_a_aide_a_faire</bpmn:incoming>
+      <bpmn:outgoing>f_a_faire_a_gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_donner" name="Donner les exercices en devoir">
+      <bpmn:incoming>f_a_expl_a_donner</bpmn:incoming>
+      <bpmn:outgoing>f_a_donner_a_faire</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="a_expl" name="Expliquer la règle au tableau">
+      <bpmn:incoming>f_a_start_a_expl</bpmn:incoming>
+      <bpmn:outgoing>f_a_expl_a_donner</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="a_start" name="Notion de conjugaison au programme">
+      <bpmn:outgoing>f_a_start_a_expl</bpmn:outgoing>
+    </bpmn:startEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Dia_Processus_actuel">
+    <bpmndi:BPMNPlane id="Plane_Processus_actuel" bpmnElement="Collab_Processus_actuel">
+      <bpmndi:BPMNShape id="Pool_Processus_actuel_di" bpmnElement="Pool_Processus_actuel" isHorizontal="true">
+        <dc:Bounds x="150" y="80" width="2430" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Processus_actuel_2_di" bpmnElement="Lane_Processus_actuel_2" isHorizontal="true">
+        <dc:Bounds x="180" y="400" width="2400" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Processus_actuel_1_di" bpmnElement="Lane_Processus_actuel_1" isHorizontal="true">
+        <dc:Bounds x="180" y="230" width="2400" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Processus_actuel_0_di" bpmnElement="Lane_Processus_actuel_0" isHorizontal="true">
+        <dc:Bounds x="180" y="80" width="2400" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_expl_di" bpmnElement="a_expl">
+        <dc:Bounds x="315" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_donner_di" bpmnElement="a_donner">
+        <dc:Bounds x="485" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_faire_di" bpmnElement="a_faire">
+        <dc:Bounds x="655" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_gw_di" bpmnElement="a_gw" isMarkerVisible="true">
+        <dc:Bounds x="865" y="290" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="340" width="44" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_aide_di" bpmnElement="a_aide">
+        <dc:Bounds x="825" y="450" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_verif_di" bpmnElement="a_verif">
+        <dc:Bounds x="995" y="450" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_remettre_di" bpmnElement="a_remettre">
+        <dc:Bounds x="1165" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_corr_di" bpmnElement="a_corr">
+        <dc:Bounds x="1335" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_coll_di" bpmnElement="a_coll">
+        <dc:Bounds x="1505" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_erreurs_di" bpmnElement="a_erreurs">
+        <dc:Bounds x="1675" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_tend_di" bpmnElement="a_tend">
+        <dc:Bounds x="1845" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_trans_di" bpmnElement="a_trans">
+        <dc:Bounds x="2015" y="120" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_end_di" bpmnElement="a_end">
+        <dc:Bounds x="2232" y="137" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2227" y="173" width="46" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a_start_di" bpmnElement="a_start">
+        <dc:Bounds x="222" y="137" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="203" y="173" width="75" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_a_start_a_expl_di" bpmnElement="f_a_start_a_expl">
+        <di:waypoint x="258" y="155" />
+        <di:waypoint x="315" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_expl_a_donner_di" bpmnElement="f_a_expl_a_donner">
+        <di:waypoint x="445" y="155" />
+        <di:waypoint x="485" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_donner_a_faire_di" bpmnElement="f_a_donner_a_faire">
+        <di:waypoint x="550" y="190" />
+        <di:waypoint x="550" y="255" />
+        <di:waypoint x="720" y="255" />
+        <di:waypoint x="720" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_faire_a_gw_di" bpmnElement="f_a_faire_a_gw">
+        <di:waypoint x="785" y="315" />
+        <di:waypoint x="865" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_gw_a_aide_di" bpmnElement="f_a_gw_a_aide">
+        <di:waypoint x="890" y="340" />
+        <di:waypoint x="890" y="450" />
+        <di:waypoint x="890" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="896" y="385" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_aide_a_faire_di" bpmnElement="f_a_aide_a_faire">
+        <di:waypoint x="825" y="485" />
+        <di:waypoint x="720" y="485" />
+        <di:waypoint x="720" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_gw_a_verif_di" bpmnElement="f_a_gw_a_verif">
+        <di:waypoint x="915" y="315" />
+        <di:waypoint x="1060" y="315" />
+        <di:waypoint x="1060" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="977" y="290" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_verif_a_remettre_di" bpmnElement="f_a_verif_a_remettre">
+        <di:waypoint x="1125" y="485" />
+        <di:waypoint x="1230" y="485" />
+        <di:waypoint x="1230" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_remettre_a_corr_di" bpmnElement="f_a_remettre_a_corr">
+        <di:waypoint x="1230" y="280" />
+        <di:waypoint x="1230" y="215" />
+        <di:waypoint x="1400" y="215" />
+        <di:waypoint x="1400" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_corr_a_coll_di" bpmnElement="f_a_corr_a_coll">
+        <di:waypoint x="1465" y="155" />
+        <di:waypoint x="1505" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_coll_a_erreurs_di" bpmnElement="f_a_coll_a_erreurs">
+        <di:waypoint x="1570" y="190" />
+        <di:waypoint x="1570" y="255" />
+        <di:waypoint x="1740" y="255" />
+        <di:waypoint x="1740" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_erreurs_a_tend_di" bpmnElement="f_a_erreurs_a_tend">
+        <di:waypoint x="1805" y="315" />
+        <di:waypoint x="1910" y="315" />
+        <di:waypoint x="1910" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_tend_a_trans_di" bpmnElement="f_a_tend_a_trans">
+        <di:waypoint x="1975" y="155" />
+        <di:waypoint x="2015" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a_trans_a_end_di" bpmnElement="f_a_trans_a_end">
+        <di:waypoint x="2145" y="155" />
+        <di:waypoint x="2232" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="n_verif_di" bpmnElement="n_verif">
+        <dc:Bounds x="970" y="600" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_erreurs_di" bpmnElement="n_erreurs">
+        <dc:Bounds x="1650" y="600" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_aide_di" bpmnElement="n_aide">
+        <dc:Bounds x="630" y="600" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="n_tend_di" bpmnElement="n_tend">
+        <dc:Bounds x="1922" y="600" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="as_n_verif_di" bpmnElement="as_n_verif">
+        <di:waypoint x="1060" y="520" />
+        <di:waypoint x="1060" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_n_erreurs_di" bpmnElement="as_n_erreurs">
+        <di:waypoint x="1740" y="350" />
+        <di:waypoint x="1740" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_n_aide_di" bpmnElement="as_n_aide">
+        <di:waypoint x="890" y="520" />
+        <di:waypoint x="720" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_n_tend_di" bpmnElement="as_n_tend">
+        <di:waypoint x="1910" y="190" />
+        <di:waypoint x="2012" y="600" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
